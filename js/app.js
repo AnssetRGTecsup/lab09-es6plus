@@ -33,9 +33,25 @@ console.log(primero, segundo); // 10 20
 
 const mostrar = ({ nombre, precio }) => `${nombre}: S/ ${precio}`;
 
-const producto = { nombre: "Mouse", precio: 50 };
-
 console.log(mostrar({ nombre: "Teclado", precio: 89 })); // Teclado: S/ 89
 
-console.log(mostrar(persona)); // Ana: S/ undefined
-console.log(mostrar(producto)); // Mouse: S/ undefined
+// ===== Ejercicio 4: Spread y rest =====
+const base = [1, 2];
+// Spread: expandir elementos
+const copia = [...base, 3];
+
+console.log(base, copia); // [1, 2] [1, 2, 3]
+
+const producto = { nombre: "Laptop", precio: 2500 };
+const oferta = { ...producto, precio: 2300 };
+
+console.log(oferta); // {nombre: 'Laptop', precio: 2300}
+
+// Rest: agrupar argumentos
+const sumar = (...nums) => nums.reduce((t, n) => t + n, 0);
+
+console.log(sumar(1, 2, 3, 4)); // 10
+
+const [ganador, ...otros] = ["Ana", "Luis", "Rosa"];
+
+console.log(ganador, otros); // Ana ['Luis', 'Rosa']
